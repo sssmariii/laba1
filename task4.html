@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <title>Информация о студентах</title>
+</head>
+<body>
+    <h2>Введите код направления:</h2>
+    <input type="text" id="directionCode" />
+    <button onclick="checkStudents()">Проверить</button>
+    <div id="result"></div>
+
+    <script>
+        let students = [
+            ["Сукиасян", "Мариета", 2, "МОА"],
+            ["Петров", "Петр", 1, "ФИТ"],
+            ["Елизавета", "Тишко", 2, "МОА"],
+            ["Кузнецова", "Екатерина", 2, "ПМИ"],
+            ["Смирнов", "Алексей", 4, "ФИТ"],
+            ["Титова", "Мария", 3, "МОА"]
+        ];
+
+        function checkStudents() {
+            let directionCode = document.getElementById("directionCode").value.trim();
+            let resultDiv = document.getElementById("result");
+            resultDiv.innerHTML = "<h2>Студенты направления " + directionCode + ":</h2>";
+            let found = false;
+
+            for (let i = 0; i < students.length; i++) {
+                let studentInfo = students[i][0] + " " + students[i][1] + ", курс: " + students[i][2];
+                if (students[i][3] === directionCode) {
+                    resultDiv.innerHTML += studentInfo + "<br>";
+                    found = true;
+                } else {
+                    console.log("Студент другого направления (" + students[i][3] + "): " + studentInfo);
+                }
+            }
+
+            if (!found) {
+                resultDiv.innerHTML += "Студенты с кодом направления " + directionCode + " не найдены.";
+            }
+        }
+    </script>
+</body>
+</html>

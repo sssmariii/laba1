@@ -1,0 +1,40 @@
+{
+  "registrationDetails": {
+    "country": "Россия",
+    "city": "Казань",
+    "street": "Кремлёвская",
+    "house": 35,
+    "flat": 12
+  },
+  "residenceDetails": {
+    "country": "Россия",
+    "city": "Казань",
+    "street": "Баумана",
+    "house": 48,
+    "flat": 7
+  },
+  "subjects": ["Математика", "Информатика", "Физика"],
+  "student": {
+    "firstName": "Дмитрий",
+    "lastName": "Соколов",
+    "patronymic": "Андреевич",
+    "birthYear": 2008,
+    "currentGrade": 10,
+    "favoriteSubjects": ["Математика", "Информатика", "Физика"],
+    "residence": {
+      "country": "Россия",
+      "city": "Казань",
+      "street": "Баумана",
+      "house": 48,
+      "flat": 7
+    },
+    "registration": {
+      "country": "Россия",
+      "city": "Казань",
+      "street": "Кремлёвская",
+      "house": 35,
+      "flat": 12
+    },
+    "studyYears": 11
+  }
+}

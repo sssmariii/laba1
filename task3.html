@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8"/>
+    <title>Проверка числа</title>
+</head>
+<body>
+    <h2>Введите число:</h2>
+    <input type="number" id="numInput" min="1"/>
+    <button onclick="checkNumber()">Рассчитать</button>
+    <p id="output"></p>
+
+    <script>
+        function getFactorial(x) {
+            let fact = 1;
+            for (let i = 2; i <= x; i++) {
+                fact *= i;
+            }
+            return fact;
+        }
+
+        function calculateAverage(x) {
+            let total = 0;
+            for (let i = 1; i <= x; i++) {
+                total += i;
+            }
+            return total / x;
+        }
+
+        function checkNumber() {
+            const value = document.getElementById('numInput').value;
+            const num = parseInt(value);
+
+            if (isNaN(num) || num < 1) {
+                document.getElementById('output').innerText = "Введите корректное натуральное число!";
+                return;
+            }
+
+            let message = num % 2 === 0 
+                ? "Факториал " + num + " равен " + getFactorial(num) 
+                : "Среднее арифметическое чисел от 1 до " + num + " равно " + calculateAverage(num);
+
+            document.getElementById('output').innerText = message;
+        }
+    </script>
+</body>
+</html>

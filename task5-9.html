@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8"/>
+    <title>Информация о студенте</title>
+</head>
+<body>
+    <script>
+        
+        const registrationDetails = {
+            country: "Россия",
+            city: "Казань",
+            street: "Кремлёвская",
+            house: 35,
+            flat: 12
+        };
+
+        
+        const residenceDetails = {
+            country: "Россия",
+            city: "Казань",
+            street: "Баумана",
+            house: 48,
+            flat: 7
+        };
+
+        const subjects = ["Математика", "Информатика", "Физика"];
+
+        let student = {
+            firstName: "Дмитрий",
+            lastName: "Соколов",
+            patronymic: "Андреевич",
+            birthYear: 2008,
+            currentGrade: 10,
+            favoriteSubjects: subjects,
+            residence: residenceDetails
+        };
+
+        
+        student.setValidBirthYear = function(year) {
+            const currentYear = new Date().getFullYear();
+            if (year >= currentYear - 200 && year <= currentYear) {
+                this.birthYear = year;
+            } else {
+                console.log("Некорректный год рождения");
+            }
+        };
+
+        
+        const displayStudentInfo = function(student, registration) {
+            return `
+                <p><strong>Имя:</strong> ${student.firstName}</p>
+                <p><strong>Фамилия:</strong> ${student.lastName}</p>
+                <p><strong>Отчество:</strong> ${student.patronymic}</p>
+                <p><strong>Год рождения:</strong> ${student.birthYear}</p>
+                <p><strong>Класс:</strong> ${student.currentGrade}</p>
+                <p><strong>Любимые предметы:</strong> ${student.favoriteSubjects.join(", ")}</p>
+                <p><strong>Место проживания:</strong> ${student.residence.city}, ${student.residence.street}, дом ${student.residence.house}, кв. ${student.residence.flat}</p>
+                <p><strong>Место регистрации:</strong> ${registration.city}, ул. ${registration.street}, дом ${registration.house}, кв. ${registration.flat}</p>
+            `;
+        };
+
+        const container = document.createElement("div");
+        container.innerHTML = displayStudentInfo(student, registrationDetails);
+        document.body.appendChild(container);
+
+        
+        student.studyYears = 11;
+
+        
+        student.moveToNextGrade = function() {
+            if (this.currentGrade < this.studyYears) {
+                this.currentGrade++;
+            } else {
+                console.log("Максимальный класс достигнут");
+            }
+        };
+    </script>
+</body>
+</html>
